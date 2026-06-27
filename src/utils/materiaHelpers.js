@@ -1,14 +1,31 @@
-import { SUBJECT_META, DEFAULT_META } from '../constants/subjects'
+const DEFAULT_COLOR = '#64748b'
+const DEFAULT_ICON = '📚'
+const DEFAULT_AREA = 'Geral'
+
+export function hexToRgba(hex, alpha = 0.15) {
+  const h = hex.replace('#', '')
+  const full =
+    h.length === 3
+      ? h
+          .split('')
+          .map(c => c + c)
+          .join('')
+      : h
+  const r = parseInt(full.slice(0, 2), 16)
+  const g = parseInt(full.slice(2, 4), 16)
+  const b = parseInt(full.slice(4, 6), 16)
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
+}
 
 export function enrichMateria(materia) {
-  const meta = SUBJECT_META[materia.nome] ?? DEFAULT_META
+  const color = materia.cor ?? DEFAULT_COLOR
   return {
     ...materia,
     name: materia.nome,
-    icon: materia.icone ?? meta.icon,
-    color: materia.cor ?? meta.color,
-    colorLight: meta.colorLight,
-    area: materia.area || meta.area
+    icon: materia.icone ?? DEFAULT_ICON,
+    color,
+    colorLight: hexToRgba(color),
+    area: materia.area ?? DEFAULT_AREA
   }
 }
 
