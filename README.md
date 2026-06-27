@@ -1,1 +1,0 @@
-# adaptia-frontEnd
